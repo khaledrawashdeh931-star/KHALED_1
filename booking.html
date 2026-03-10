@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحجز | فندق رعاية الكلاب</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .subscription-form {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: inherit;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo"><img src="image/logo.png" alt="شعار"></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="about.html">عن الشركة</a></li>
+                <li><a href="facilities.html">المرافق</a></li>
+                <li><a href="services.html">الخدمات</a></li>
+                <li><a href="packages.html">الحزم</a></li>
+                <li><a href="shop.html">المتجر</a></li>
+                <li><a href="gallery.html">المعرض</a></li>
+                <li><a href="booking.html">الحجز</a></li>
+                <li><a href="contact.html">تواصل معنا</a></li>
+                <li><a href="reviews.html">آراء العملاء</a></li>
+            </ul>
+        </nav>
+        <div class="controls">
+            <form id="search-form" class="search-form" aria-label="بحث في الموقع">
+                <input id="search-input" type="search" placeholder="ابحث..." aria-label="ابحث في الموقع" />
+                <button type="submit" aria-label="ابحث">🔍</button>
+            </form>
+            <button id="theme-toggle">🌙 الوضع الداكن</button>
+            <div class="font-controls">
+                <button id="font-up">A+</button>
+                <button id="font-down">A-</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="section">
+        <div class="subscription-form">
+            <h2>نموذج طلب الاشتراك</h2>
+            <p>يرجى ملء البيانات التالية لإكمال عملية الاشتراك في الحزمة المختارة.</p>
+            <form id="sub-form">
+                <div class="form-group">
+                    <label for="name">الاسم الكامل</label>
+                    <input type="text" id="name" required placeholder="أدخل اسمك الكامل">
+                </div>
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" required placeholder="example@mail.com">
+                </div>
+                <div class="form-group">
+                    <label for="phone">رقم الهاتف</label>
+                    <input type="tel" id="phone" required placeholder="86xxxxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label for="package">الحزمة المطلوبة</label>
+                    <select id="package" required>
+                        <option value="basic">الحزمة اليومية - 100 CNY</option>
+                        <option value="advanced">الحزمة الكلاسيكية - 250 CNY</option>
+                        <option value="royal">الحزمة المميزة (VIP) - 500 CNY</option>         
+                        <option value="royal">حزمة تخصيص  - 1000 CNY</option>
+
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="notes">ملاحظات إضافية</label>
+                    <textarea id="notes" rows="4" placeholder="هل لديك أي متطلبات خاصة لكلبك؟"></textarea>
+                </div>
+                <button type="submit" class="submit-btn" id="submit-subscription">إرسال طلب الاشتراك</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2026 فندق لوفينغ هومز  رعاية حيوانك المفضل</p>
+    </footer>
+
+    <script>
+        document.getElementById('sub-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('شكراً لاهتمامك! تم استلام طلب الاشتراك الخاص بك بنجاح، وسنتواصل معك قريباً.');
+            window.location.href = 'index.html';
+        });
+
+        // Initialize theme and font scaling for this page as well
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        const toggleBtn = document.getElementById('theme-toggle');
+        if (currentTheme === 'dark') {
+            toggleBtn.textContent = '☀️ الوضع الفاتح';
+        }
+
+        const fontSize = parseInt(localStorage.getItem('fontSize')) || 16;
+        document.documentElement.style.setProperty('--font-size-base', fontSize + 'px');
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>

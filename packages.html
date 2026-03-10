@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حزم الاشتراك | فندق رعاية الكلاب</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div class="logo"><img src="image/logo.png" alt="شعار"></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="about.html">عن الشركة</a></li>
+                <li><a href="facilities.html">المرافق</a></li>
+                <li><a href="services.html">الخدمات</a></li>
+                <li><a href="packages.html">الحزم</a></li>
+                <li><a href="shop.html">المتجر</a></li>
+                <li><a href="gallery.html">المعرض</a></li>
+                <li><a href="booking.html">الحجز</a></li>
+                <li><a href="contact.html">تواصل معنا</a></li>
+                <li><a href="reviews.html">آراء العملاء</a></li>
+            </ul>
+        </nav>
+        <div class="controls">
+            <form id="search-form" class="search-form" aria-label="بحث في الموقع">
+                <input id="search-input" type="search" placeholder="ابحث..." aria-label="ابحث في الموقع" />
+                <button type="submit" aria-label="ابحث">🔍</button>
+            </form>
+            <button id="theme-toggle">🌙 الوضع الداكن</button>
+            <div class="cart-icon-wrapper" style="position: relative; margin-left: 15px;">
+                <a href="cart.html" style="color: inherit; text-decoration: none; font-size: 1.5rem;">🛒</a>
+                <span id="cart-count"
+                    style="position: absolute; top: -10px; right: -10px; background: var(--accent-color); color: white; border-radius: 50%; padding: 2px 6px; font-size: 0.7rem;">0</span>
+            </div>
+            <div class="font-controls">
+                <button id="font-up">A+</button>
+                <button id="font-down">A-</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="section">
+        <h2>حزم الرعاية المقدمة</h2>
+        <div class="grid">
+            <div class="card" style="border: 2px solid #ccc;">
+                <h3>الحزمة المميزة (VIP)</h3>
+                <p style="font-size: 1.5rem; color: var(--secondary-color); font-weight: bold;">500 CNY  </p>
+                <ul style="text-align: right; margin: 20px 0; list-style: circle; padding-right: 20px;">
+                    <li>المشي اربع مرات وممارسة اربعة أنشطة</li>
+                    <li>  مساحة عشب خاصة</li>
+                    <li>تحديثات وصور يومية</li>
+                    <li>مكافأت لحيوانك المفضل</li>
+                
+                </ul>
+                <a href="booking.html"><button>أحجز الآن</button></a>
+            </div>
+            <div class="card" style="border: 3px solid var(--secondary-color); position: relative;">
+                <h3>الحزمة الكلاسيكية</h3>
+                <p style="font-size: 1.5rem; color: var(--secondary-color); font-weight: bold;">250 CNY  </p>
+                <ul style="text-align: right; margin: 20px 0; list-style: circle; padding-right: 20px;">
+                    <li>المشي ثلاث مرات وممراسة ثلاثة أنشطة</li>
+                    <li>حظيرة لعب داخلية</li>
+                    <li>منطقة للاسترخاء</li>
+                    <li>جلسة حلاقة وتنظيف</li>
+                </ul>
+                <a href="booking.html"><button>أحجز الآن</button></a>
+            </div>
+            <div class="card" style="border: 2px solid var(--primary-color);">
+                <h3>الحزمة اليومية </h3>
+                <p style="font-size: 1.5rem; color: var(--secondary-color); font-weight: bold;">100 CNY </p>
+                
+                <ul style="text-align: right; margin: 20px 0; list-style: circle; padding-right: 20px;">
+                    <li>المشي مرتين يوميا</li>
+                    <li>منطقة لعب خارجية </li>
+                    <li>مسار الرشاقة</li>
+                    <li>حفر حفرة في الرمل</li>
+                </ul>
+                <a href="booking.html"><button>أحجز الآن</button></a>
+            </div>
+             <div class="card" style="border: 2px solid var(--primary-color);">
+                <span
+                    style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--secondary-color); color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem;">الأكثر
+                    طلباً</span>
+                <h3>حزمة تخصيص </h3>
+                <p style="font-size: 1.5rem; color: var(--secondary-color); font-weight: bold;">1000 CNY </p>
+                <ul style="text-align: right; margin: 20px 0; list-style: circle; padding-right: 20px;">
+                    <li>يجب عليك التواصل مع الشركة لتخصيص حزمة</li>
+                </ul>
+                <a href="contact.html"><button>تواصل الآن</button></a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2026 فندق لوفينغ هومز  رعاية حيوانك المفضل</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>

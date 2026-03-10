@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سلة التسوق | فندق رعاية الكلاب</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .cart-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-total {
+            margin-top: 30px;
+            text-align: left;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 1.2rem;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2rem;
+            color: #777;
+        }
+
+        .remove-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .remove-btn:hover {
+            background: #c0392b;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo"><img src="image/logo.png" alt="شعار"></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="about.html">عن الشركة</a></li>
+                <li><a href="facilities.html">المرافق</a></li>
+                <li><a href="services.html">الخدمات</a></li>
+                <li><a href="packages.html">الحزم</a></li>
+                <li><a href="shop.html">المتجر</a></li>
+                <li><a href="gallery.html">المعرض</a></li>
+                <li><a href="booking.html">الحجز</a></li>
+                <li><a href="contact.html">تواصل معنا</a></li>
+                <li><a href="reviews.html">آراء العملاء</a></li>
+            </ul>
+        </nav>
+        <div class="controls">
+            <form id="search-form" class="search-form" aria-label="بحث في الموقع">
+                <input id="search-input" type="search" placeholder="ابحث..." aria-label="ابحث في الموقع" />
+                <button type="submit" aria-label="ابحث">🔍</button>
+            </form>
+            <button id="theme-toggle">🌙 الوضع الداكن</button>
+            <div class="cart-icon-wrapper" style="position: relative; margin-left: 15px;">
+                <a href="cart.html" style="color: inherit; text-decoration: none; font-size: 1.5rem;">🛒</a>
+                <span id="cart-count"
+                    style="position: absolute; top: -10px; right: -10px; background: var(--accent-color); color: white; border-radius: 50%; padding: 2px 6px; font-size: 0.7rem;">0</span>
+            </div>
+            <div class="font-controls">
+                <button id="font-up">A+</button>
+                <button id="font-down">A-</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="section">
+        <div class="cart-container">
+            <h2>سلة التسوق الخاصة بك</h2>
+            <div id="cart-items-list">
+                <!-- Items will be injected here -->
+            </div>
+            <div id="cart-summary" style="display: none;">
+                <div class="cart-total">المجموع: <span id="total-price">0</span> CNY</div>
+                <button class="checkout-btn" id="checkout-btn">إتمام الشراء</button>
+            </div>
+            <div id="empty-cart-msg" class="empty-cart">
+                السلة فارغة حالياً. <a href="shop.html" style="color: var(--secondary-color);">اذهب للمتجر للتسوق</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2026 مركز رعاية الكلاب الفاخر</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const list = document.getElementById('cart-items-list');
+            const summary = document.getElementById('cart-summary');
+            const emptyMsg = document.getElementById('empty-cart-msg');
+            const totalSpan = document.getElementById('total-price');
+
+            function renderCart() {
+                let cartItems = JSON.parse(localStorage.getItem('cart')) || [];
+                list.innerHTML = '';
+
+                if (cartItems.length > 0) {
+                    emptyMsg.style.display = 'none';
+                    summary.style.display = 'block';
+
+                    let total = 0;
+                    cartItems.forEach((item, index) => {
+                        total += parseInt(item.price);
+                        const itemDiv = document.createElement('div');
+                        itemDiv.className = 'cart-item';
+                        itemDiv.innerHTML = `
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <button class="remove-btn" data-index="${index}">✕</button>
+                                <span>${item.name}</span>
+                            </div>
+                            <span>${item.price} CNY</span>
+                        `;
+                        list.appendChild(itemDiv);
+                    });
+                    totalSpan.textContent = total;
+
+                    // Add remove event listeners
+                    document.querySelectorAll('.remove-btn').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const idx = btn.getAttribute('data-index');
+                            cartItems.splice(idx, 1);
+                            localStorage.setItem('cart', JSON.stringify(cartItems));
+                            renderCart();
+                            // Update global counter if function exists in script.js
+                            if (window.updateCartUI) window.updateCartUI();
+                        });
+                    });
+                } else {
+                    emptyMsg.style.display = 'block';
+                    summary.style.display = 'none';
+                }
+
+                // Update global counter in header
+                const globalCounter = document.getElementById('cart-count');
+                if (globalCounter) {
+                    globalCounter.textContent = cartItems.length;
+                }
+            }
+
+            renderCart();
+
+            document.getElementById('checkout-btn').addEventListener('click', () => {
+                alert('شكراً لك! تم استلام طلبك بنجاح وسنقوم بتوصيله قريباً');
+                localStorage.removeItem('cart');
+                window.location.href = 'index.html';
+            });
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>

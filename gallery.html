@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض الصور  | فندق رعاية الكلاب</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .gallery-grid img,
+        .gallery-grid video {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo"><img src="image/logo.png" alt="شعار"></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="about.html">عن الشركة</a></li>
+                <li><a href="facilities.html">المرافق</a></li>
+                <li><a href="services.html">الخدمات</a></li>
+                <li><a href="packages.html">الحزم</a></li>
+                <li><a href="shop.html">المتجر</a></li>
+                <li><a href="gallery.html">المعرض</a></li>
+                <li><a href="booking.html">الحجز</a></li>
+                <li><a href="contact.html">تواصل معنا</a></li>
+                <li><a href="reviews.html">آراء العملاء</a></li>
+            </ul>
+        </nav>
+        <div class="controls">
+            <form id="search-form" class="search-form" aria-label="بحث في الموقع">
+                <input id="search-input" type="search" placeholder="ابحث..." aria-label="ابحث في الموقع" />
+                <button type="submit" aria-label="ابحث">🔍</button>
+            </form>
+            <button id="theme-toggle">🌙 الوضع الداكن</button>
+            <div class="font-controls">
+                <button id="font-up">A+</button>
+                <button id="font-down">A-</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="section">
+        <h2>معرض الصور </h2>
+        <div class="gallery-grid">
+            <img src="image/16.png" alt="صورة 1">
+            <img src="image/17.png" alt="صورة 2">
+            <img src="image/18.png" alt="صورة 3">
+            <img src="image/19.png" alt="صورة 4">
+            <img src="image/20.png" alt="صورة 5">
+            <img src="image/21.png" alt="صورة 6">
+            <img src="image/22.png" alt="صورة 7">
+            <img src="image/23.png" alt="صورة 8">
+            <img src="image/24.png" alt="صورة 9">
+            <img src="image/25.png" alt="صورة 10">
+            <img src="image/26.png" alt="صورة 11">
+            <img src="image/27.png" alt="صورة 12">
+        </div>
+    </main>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2026 فندق لوفينغ هومز  رعاية حيوانك المفضل</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
